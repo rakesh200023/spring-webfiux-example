@@ -22,13 +22,15 @@ public class InMemoryKeyValueStoreServiceImpl implements KeyValueStoreService {
 
     @Override
     public Mono<Optional<String>> retrieve(String key) {
-        // TODO: implement
+        if (store.containsKey(key)) {
+            return Mono.just(Optional.of(store.get(key)));
+        }
         return Mono.just(Optional.empty());
     }
 
     @Override
     public Mono<Void> delete(String key) {
-        // TODO: implement
+        store.remove(key);
         return Mono.create(MonoSink::success);
     }
 }
