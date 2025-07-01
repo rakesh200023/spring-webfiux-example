@@ -12,7 +12,7 @@ import spring.boot.webflux.template.service.KeyValueStoreService;
 
 @Component
 public class KeyValueStoreHandler {
-    private static final Logger LOGGER = LoggerFactory.getLogger(KeyValueStoreHandler.class);
+    private static final Logger LOGGER = LoggerFactory.getLogger(FileUploadHandler.class);
     private KeyValueStoreService service;
 
     @Autowired
@@ -41,4 +41,13 @@ public class KeyValueStoreHandler {
                 });
     }
 
+    public Mono<ServerResponse> delete(ServerRequest request) {
+        final String key = request.pathVariable("key");
+        return service.delete(key)
+                .flatMap(v -> ServerResponse.ok().build());
+    }
+
 }
+
+
+
